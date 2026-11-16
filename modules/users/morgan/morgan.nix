@@ -10,7 +10,6 @@
       nixos.morganf = {
         imports = with self.modules.nixos; [
           virtualisation
-          transmission
         ];
 
         users.users.morganf = {

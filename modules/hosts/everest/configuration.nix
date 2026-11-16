@@ -27,9 +27,6 @@
       #   port = 8888;
       # };
 
-      # Reroute transmission files to spare drive
-      services.transmission.settings.download-dir = "/storage/torrents";
-
       system.stateVersion = "25.11";
     };
 }
