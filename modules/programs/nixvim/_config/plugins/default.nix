@@ -171,7 +171,6 @@
         html.enable = true;
         emmet_language_server.enable = true;
         cssls.enable = true;
-        denols.enable = true;
         svelte.enable = true;
         biome = {
           enable = true;
@@ -181,6 +180,7 @@
           ];
         };
         eslint.enable = true;
+        oxlint.enable = true;
       };
     };
     lsp-lines = {
@@ -207,48 +207,55 @@
           nix = [ "nixfmt" ];
           zig = [ "zig fmt" ];
           javascript = {
-            __unkeyed-1 = "prettier";
-            __unkeyed-2 = "biome";
+            __unkeyed-1 = "oxfmt";
+            __unkeyed-2 = "prettier";
+            __unkeyed-3 = "biome";
             timeout_ms = 2000;
             stop_after_first = true;
           };
           typescript = {
-            __unkeyed-1 = "deno fmt";
+            __unkeyed-1 = "oxfmt";
             __unkeyed-2 = "prettier";
             __unkeyed-3 = "biome";
             timeout_ms = 2000;
             stop_after_first = true;
           };
           javascriptreact = {
-            __unkeyed-1 = "prettier";
-            __unkeyed-2 = "biome";
-            timeout_ms = 2000;
-            stop_after_first = true;
-          };
-          typescriptreact = {
-            __unkeyed-1 = "deno fmt";
+            __unkeyed-1 = "oxfmt";
             __unkeyed-2 = "prettier";
             __unkeyed-3 = "biome";
             timeout_ms = 2000;
             stop_after_first = true;
           };
+          typescriptreact = {
+            __unkeyed-1 = "oxfmt";
+            __unkeyed-2 = "prettier";
+            __unkeyed-3 = "biome";
+            timeout_ms = 2000;
+            stop_after_first = true;
+          };
+          svelte = {
+            __unkeyed-1 = "oxfmt";
+            timeout_ms = 2000;
+            stop_after_first = true;
+          };
           json = {
-            __unkeyed-1 = "deno fmt";
-            __unkeyed-2 = "biome";
-            __unkeyed-3 = "prettier";
+            __unkeyed-1 = "oxfmt";
+            __unkeyed-2 = "prettier";
+            __unkeyed-3 = "biome";
             timeout_ms = 2000;
             stop_after_first = true;
           };
           css = {
-            __unkeyed-1 = "biome";
-            __unkeyed-2 = "prettier";
+            __unkeyed-1 = "oxfmt";
+            __unkeyed-2 = "biome";
+            __unkeyed-3 = "prettier";
             timeout_ms = 2000;
             stop_after_first = true;
           };
         };
         formatters = {
           nixfmt.command = lib.getExe pkgs.nixfmt;
-          biome.command = lib.getExe pkgs.biome;
         };
       };
     };
