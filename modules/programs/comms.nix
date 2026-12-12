@@ -4,7 +4,7 @@
     {
       home.packages = with pkgs; [
         teamspeak6-client
-        vesktop
+        unstable.vesktop
         signal-desktop
       ];
     };
