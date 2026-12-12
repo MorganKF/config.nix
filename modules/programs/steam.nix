@@ -4,9 +4,11 @@
     {
       environment.systemPackages = with pkgs; [
         unstable.protonup-qt
-        mangohud
+        unstable.gale
+        unstable.vkbasalt
         lsfg-vk
         lsfg-vk-ui
+        umu-launcher
       ];
 
       programs.steam = {
