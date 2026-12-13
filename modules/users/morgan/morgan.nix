@@ -57,6 +57,7 @@
           home.packages = with pkgs; [
             thunderbird
             filezilla
+          ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
             libreoffice
             heroic
           ];

@@ -1,11 +1,12 @@
 {
   flake.modules.homeManager.comms =
-    { pkgs, ... }:
+    { lib, pkgs, ... }:
     {
       home.packages = with pkgs; [
-        teamspeak6-client
         unstable.vesktop
         signal-desktop
+      ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+        teamspeak6-client
       ];
     };
 }

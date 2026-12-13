@@ -4,7 +4,7 @@
 
   flake-file.inputs = {
     nixvim = {
-      url = "github:nix-community/nixvim/nixos-26.05";
+      url = "github:nix-community/nixvim/nixos-26.11";
     };
   };
 
