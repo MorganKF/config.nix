@@ -35,7 +35,7 @@
       programs.opencode = {
         enable = true;
         package = pkgs.unstable.opencode;
-        tui.theme = "tokyonight";
+        cli.theme.name = "tokyonight";
         settings = {
           lsp = {
             eslint.command = [
@@ -122,12 +122,6 @@
               enabled = true;
             };
           };
-
-          plugin = [
-            "@ramarivera/opencode-model-announcer@latest"
-            "envsitter-guard@latest"
-            "@tarquinen/opencode-dcp@latest"
-          ];
 
           permission.websearch = "allow";
         };
