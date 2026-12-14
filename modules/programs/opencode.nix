@@ -4,20 +4,21 @@
     let
       engram = pkgs.buildGoModule rec {
         pname = "engram";
-        version = "1.20.0";
+        version = "3.7.2";
 
         src = pkgs.fetchFromGitHub {
           owner = "Gentleman-Programming";
           repo = "engram";
           rev = "v${version}";
-          hash = "sha256-qdKAll7N0HtJRbZYilzatVCUz1Tr+pqM217Y8O+Csjs=";
+          hash = "sha256-8vychLARVy7Ry+7hXx+NxnUR0KIUC5nJA+1XFduDB/M=";
         };
 
-        vendorHash = "sha256-O+pC4x4DKNUWr7Sx9iZOjK6a64wrQA4/lnjvkNLBX64=";
+        vendorHash = "sha256-hkwwuqar4ngDUWM2XctkiVm8TpfQWnUws/sDxDyvQxU=";
         subPackages = [ "cmd/engram" ];
         env.CGO_ENABLED = "0";
         ldflags = [ "-X main.version=${version}" ];
-        nativeCheckInputs = [ pkgs.git ];
+        # Tests spawn isolated Go builds that need network access.
+        doCheck = false;
       };
     in
     {
@@ -27,8 +28,8 @@
       };
 
       xdg.configFile."opencode/plugins/engram.ts".source = pkgs.fetchurl {
-        url = "https://raw.githubusercontent.com/Gentleman-Programming/engram/v1.20.0/plugin/opencode/engram.ts";
-        hash = "sha256-wL5hM9LydiwLPIrPpob43pyRuz4NOJMqYuLMbTLFdFA=";
+        url = "https://raw.githubusercontent.com/Gentleman-Programming/engram/v${engram.version}/plugin/opencode/engram.ts";
+        hash = "sha256-rzGkMQlt1T5YYMlHyUYOToTt0kzwQCHjX7TxmPhHNjI=";
       };
 
       programs.opencode = {
