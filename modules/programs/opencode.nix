@@ -103,7 +103,7 @@
               environment = {
                 PATH = "${pkgs.coreutils}/bin:${pkgs.git}/bin:/bin:/usr/bin";
               }
-              // lib.optionalAttrs pkgs.stdenv.isLinux {
+              // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
                 LD_LIBRARY_PATH = "${pkgs.stdenv.cc.cc.lib}/lib";
               };
               timeout = 30000;

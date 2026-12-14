@@ -15,7 +15,7 @@
     nvimRuntime = true;
     plugins = true;
   };
-  extraPackages = pkgs.lib.optionals pkgs.stdenv.isLinux [
+  extraPackages = pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
     pkgs.wl-clipboard
   ];
   extraConfigLua = ''
